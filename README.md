@@ -1,6 +1,9 @@
 # Mainak Kar's website
 
-https://flowfish22.github.io/
+Personal website of Mainak Kar, post-doctoral researcher in numerical analysis at
+Institut de Mathématiques de Marseille (I2M).
+
+**Online at [flowfish22.github.io](https://flowfish22.github.io/)**
 
 ## Which file to edit?
 
@@ -8,8 +11,8 @@ https://flowfish22.github.io/
 | --- | --- |
 | `index.html` | The page: about, research, publications, talks, posters, code, teaching, contact |
 | `site.css` | The colours of this site |
-| `files/` | PDFs and the side figure |
-| `tools/figure.mjs` | The computation that draws the side figure |
+| `files/` | Photo and PDFs |
+| `sitemap.xml`, `robots.txt` | For search engines |
 | `fancyui/` | Style and menu. **Do not edit.** |
 
 ## Edit the site on github.com
@@ -49,12 +52,21 @@ $$\partial_t \rho + \operatorname{div}(\rho u) = 0$$
 - A mistyped formula shows in red, the rest of the page still works.
 - No formula in `<h2>` titles: the menu cannot display them.
 
-## Change the side figure
+## Change the photo
 
-The figure is `files/dam-break.svg`. To use a photo instead, add it to `files/`
-and change the `<img src=...>` line at the top of `index.html`. To redraw the
-figure with other parameters, edit `tools/figure.mjs` and run
-`node tools/figure.mjs`.
+Replace these three files, keeping the same names:
+
+- `files/profile.jpg` and `files/profile.webp`: the photo of the page, square, about 900 x 900 pixels.
+- `files/share.jpg`: the preview shown when the link is shared, 1200 x 630 pixels.
+
+No WebP version? Delete the `<source ...>` line above the photo in `index.html`.
+
+## Help search engines find the site
+
+- Link to https://flowfish22.github.io/ from your GitHub profile, your I2M page, ORCID and HAL.
+- The title and the description shown in Google are at the top of `index.html`.
+- After adding a publication, add it to the `application/ld+json` block too, and
+  change the date in `sitemap.xml`.
 
 ## If something breaks
 

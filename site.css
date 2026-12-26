@@ -6,13 +6,7 @@
 main a {
 	color: #8f1838;
 }
-/* The side figure is a plot: show it whole instead of cropping it like a photo. */
+/* Keeps the whole hat in the frame on phones. */
 aside img {
-	object-fit: contain;
-	outline: none;
-}
-.figure-note {
-	margin-top: 1rem;
-	font-size: 0.875rem;
-	color: #5d6667;
+	object-position: 50% 8%;
 }
