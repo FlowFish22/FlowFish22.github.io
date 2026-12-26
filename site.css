@@ -10,3 +10,82 @@ main a {
 aside img {
 	object-position: 50% 8%;
 }
+aside > .photo,
+aside > .panel {
+	margin-inline: 0;
+}
+.panel {
+	padding-inline: 2rem;
+}
+@media (width <= 56rem) {
+	.panel {
+		padding-inline: 1.5rem;
+	}
+}
+/* The text scrolls under the photo, so the photo can grow out of the panel. */
+@media (width > 56rem) {
+	aside {
+		display: flex;
+		flex-direction: column;
+		overflow: visible;
+		z-index: 1;
+	}
+	.photo {
+		flex: none;
+	}
+	.panel {
+		flex: 1;
+		min-height: 0;
+		overflow-y: auto;
+	}
+}
+/* Photo: framed on the face, zooms out to the whole picture under the mouse.
+   Crop: 920 px square at (850, 420) in profile-wide.webp, shown 23rem wide,
+   so 1 px of the picture is 0.025rem. */
+@media (hover: hover) and (width > 56rem) {
+	.photo {
+		--h: clamp(12.5rem, 100svh - 23rem, 23rem);
+		--open: max(23rem, 1.5 * var(--h));
+		position: relative;
+		height: var(--h);
+	}
+	.photo picture {
+		position: absolute;
+		inset: 0 auto auto 0;
+		width: 23rem;
+		height: 100%;
+		overflow: hidden;
+	}
+	.photo img {
+		position: absolute;
+		left: -21.25rem;
+		top: calc(-10.5rem - 0.08 * (23rem - var(--h)));
+		width: 58.8rem;
+		height: 39.2rem;
+		max-width: none;
+		max-height: none;
+		outline: none;
+	}
+	.photo picture:hover {
+		width: var(--open);
+		box-shadow: 0 0.75rem 2rem #0005;
+	}
+	.photo picture:hover img {
+		left: 0;
+		top: 0;
+		width: var(--open);
+		height: calc(var(--open) / 1.5);
+	}
+}
+@media (hover: hover) and (width > 56rem) and (prefers-reduced-motion: no-preference) {
+	.photo picture,
+	.photo img {
+		transition: 0.6s cubic-bezier(0.3, 0, 0.1, 1);
+		transition-property: left, top, width, height, box-shadow;
+	}
+	/* A short wait, so that crossing the photo does not open it. */
+	.photo picture:hover,
+	.photo picture:hover img {
+		transition-delay: 0.12s;
+	}
+}

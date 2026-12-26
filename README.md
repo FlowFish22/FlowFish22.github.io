@@ -54,12 +54,15 @@ $$\partial_t \rho + \operatorname{div}(\rho u) = 0$$
 
 ## Change the photo
 
-Replace these three files, keeping the same names:
+Replace these files, keeping the same names:
 
 - `files/profile.jpg` and `files/profile.webp`: the photo of the page, square, about 900 x 900 pixels.
+- `files/profile-wide.webp`: the whole picture, shown on computers when the mouse is over the photo, 2352 x 1568 pixels.
+  The face crop is set in `site.css` (`.photo img`). To drop the effect, delete the `<source media=...>` line in `index.html`
+  and everything from the "Photo:" comment to the end of `site.css`.
 - `files/share.jpg`: the preview shown when the link is shared, 1200 x 630 pixels.
 
-No WebP version? Delete the `<source ...>` line above the photo in `index.html`.
+No WebP version? Delete the `<source ...>` lines above the photo in `index.html`.
 
 ## Help search engines find the site
 

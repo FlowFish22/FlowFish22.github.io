@@ -187,14 +187,18 @@
 <body>
 
 <aside>
-  <picture>
+  <!-- With a mouse, pointing at the photo zooms out to the whole picture (see site.css). -->
+  <div class="photo"><picture>
+    <source media="(hover: hover) and (width > 56rem)" srcset="files/profile-wide.webp" type="image/webp" width="2352" height="1568">
     <source srcset="files/profile.webp" type="image/webp">
     <img src="files/profile.jpg" alt="Mainak Kar smiling outdoors in the snow" width="920" height="920" fetchpriority="high">
-  </picture>
+  </picture></div>
+  <div class="panel">
   <h1>Mainak Kar</h1>
   <p>Numerical schemes for fluid flow models.<br>I2M, Aix-Marseille University</p>
   <!-- The menu fills itself with the <h2> titles of the page. -->
   <div id="menu"></div>
+  </div>
 </aside>
 
 <main>
